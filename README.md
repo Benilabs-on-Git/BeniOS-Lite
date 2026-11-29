@@ -23,6 +23,6 @@ Update2: added a v2.3 with google api keys at ai and a working appstore: Make yo
 1.Copy counter.bapp to the SD card's /apps folder, or write a new text file ending in .bapp.
 2.Edit it with the commands from BAPP_REFERENCE.txt.
 3.Click it in Files to run it.
-(some app examples are providied.
+(some app examples are providied. Also, see BAAP_REFERENCE.txt)
 
 If you have any questions/bugs, please write them.
