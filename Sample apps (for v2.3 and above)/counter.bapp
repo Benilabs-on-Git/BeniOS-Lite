@@ -1,0 +1,8 @@
+title Counter
+size 160 96
+init n=0
+text 10 8 11 Tap the buttons
+big 52 24 10 {n}
+btn 10 66 40 20 -|n-=1
+btn 60 66 40 20 +|n+=1
+btn 110 66 40 20 Reset|n=0

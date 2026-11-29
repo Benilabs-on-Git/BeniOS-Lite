@@ -1,0 +1,6 @@
+title Dice
+size 160 100
+init n=1
+text 10 8 11 Roll a six-sided die
+big 62 26 14 {n}
+btn 10 68 140 20 Roll|n=int(rnd*6)+1

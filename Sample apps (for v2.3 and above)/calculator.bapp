@@ -1,0 +1,25 @@
+title Calculator
+size 168 190
+init a=0; b=0; o=0; f=0; p=0
+fn digit = if f: a=0; if f: p=0; if f: f=0; if p==0: a=a*10+d; if p: a=a+d*p; if p: p=p/10
+fn apply = if o==1: a=b+a; if o==2: a=b-a; if o==3: a=b*a; if o==4: a=b/(a+(a==0))
+fn op = if f==0: apply; b=a; o=k; f=1; p=0
+rect 6 6 156 26 0
+big 10 11 10 {a}
+btn 6 38 36 26 7|d=7; digit
+btn 46 38 36 26 8|d=8; digit
+btn 86 38 36 26 9|d=9; digit
+btn 126 38 36 26 /|k=4; op
+btn 6 68 36 26 4|d=4; digit
+btn 46 68 36 26 5|d=5; digit
+btn 86 68 36 26 6|d=6; digit
+btn 126 68 36 26 *|k=3; op
+btn 6 98 36 26 1|d=1; digit
+btn 46 98 36 26 2|d=2; digit
+btn 86 98 36 26 3|d=3; digit
+btn 126 98 36 26 -|k=2; op
+btn 6 128 36 26 C|a=0; b=0; o=0; f=0; p=0
+btn 46 128 36 26 0|d=0; digit
+btn 86 128 36 26 .|if f: a=0; if f: f=0; if p==0: p=0.1
+btn 126 128 36 26 +|k=1; op
+btn 6 158 156 26 =|if f==0: apply; o=0; f=1; b=a

@@ -1,0 +1,8 @@
+title Notes
+size 240 100
+init read $n /apps/note.txt
+text 8 8 11 Type a note, press Save
+field 8 24 224 $n
+btn 8 48 60 16 Save|write /apps/note.txt = {$n}; $m = Saved!
+btn 72 48 60 16 Clear|$n = ; $m =
+text 8 74 15 {$m}
