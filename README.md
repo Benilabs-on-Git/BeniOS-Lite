@@ -18,4 +18,11 @@ Video player: you paste a direct video file link (.mp4, .webm or .mp3) and press
 More apps are added soon!
 
 Update: added a v2.2 with the background changeable (still not tested)
+Update2: added a v2.3 with google api keys at ai and a working appstore: Make your own app
+
+1.Copy counter.bapp to the SD card's /apps folder, or write a new text file ending in .bapp.
+2.Edit it with the commands from BAPP_REFERENCE.txt.
+3.Click it in Files to run it.
+(some app examples are providied.
+
 If you have any questions/bugs, please write them.
