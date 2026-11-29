@@ -1,0 +1,46 @@
+BeniOS .bapp scripting reference
+================================
+A .bapp is a text file, one command per line. Put it in /apps on the SD card (or install it from the App Store).
+Lines starting with # are ignored. Numbers: x y w h c are pixels (relative to the app window) / colour 0-15.
+Any number can also be a variable (a-z) or an expression in parentheses, e.g.  rect (a) 10 20 20 4
+
+WINDOW
+  title My App            window title
+  size 200 120            window size
+
+DRAWING (redrawn every frame)
+  text X Y COLOR message          small text. {expr} inside the message is replaced by a value
+  big  X Y COLOR message          big (3x) text
+  rect X Y W H COLOR              filled rectangle
+  circle X Y R COLOR              filled circle
+  line X1 Y1 X2 Y2 COLOR
+  btn X Y W H Label|script       button; the script runs when it is clicked
+  field X Y W $v                  one text box bound to string variable $v (click it, then type)
+  if EXPR: <any line>             draw the line only when EXPR is true (not 0), e.g.  if a>3: text 5 5 14 big!
+
+VARIABLES
+  a..z      numbers (start at 0)          $a..$z   text (up to 99 characters)
+  now       seconds since boot            rnd      random 0..1
+  int(x) abs(x)   functions
+  Operators: + - * / %  == != < > <= >=  ! and ( )
+
+SCRIPTS (used after | on buttons, and in the lines below). Statements are separated by ;
+  a = a + 1        a += 1  -= *= /=       assign numbers
+  $n = Hello {a}   assign text ({...} is evaluated; {$m} inserts a text variable)
+  if a > 3: STATEMENT      runs only the ONE statement after the colon
+  fn name = statements     define a function; call it by writing:  name
+  init statements          runs once when the app opens
+  enter statements         runs when Enter is pressed in the field
+  app wifi|web|files|store|sys|ai|mail|video      open a BeniOS app
+  web https://example.com  open the Browser    open /path/file     open a file
+  write /apps/x.txt = {$n}  save text to the SD card      read $n /apps/x.txt   load it
+  close                    close this app
+
+EXAMPLE  (counter)
+  title Counter
+  size 160 96
+  init n=0
+  big 52 24 10 {n}
+  btn 10 66 40 20 -|n-=1
+  btn 60 66 40 20 +|n+=1
+  btn 110 66 40 20 Reset|n=0
