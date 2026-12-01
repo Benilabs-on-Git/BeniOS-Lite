@@ -1,7 +1,7 @@
 BeniOS Lite is a desktop os for the ESP32 S3 and it is still under development. It was made by Claude.
 
 How to use:
-1st: upload the code on the ESP32 S3 via Arduino IDE
+1st: upload the code on the ESP32 S3 via Arduino IDE.
 2nd: Cunnect to the board's network (BeniPC)
 3rd: open http://192.168.4.1 in a browser
 4th: you can see the desktop and the wifi settings.
